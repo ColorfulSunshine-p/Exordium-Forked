@@ -1,6 +1,7 @@
 package dev.tr7zw.exordium.config;
 
 // Modified in 2026 for Exordium Forked (GPL-3.0-only): 26.2 moved setScreen from Minecraft to Gui.
+// Reset now updates the live settings object and rebuilds the screen so widgets show the defaults.
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +21,11 @@ import net.minecraft.network.chat.CommonComponents;
 
 public class ExordiumConfigScreen extends AbstractConfigScreen {
 
+    private final Screen lastScreen;
+
     public ExordiumConfigScreen(Screen lastScreen) {
         super(ComponentProvider.translatable("text.exordium.title"), lastScreen);
+        this.lastScreen = lastScreen;
 
         List<OptionInstance> options = new ArrayList<>();
 
@@ -59,7 +63,14 @@ public class ExordiumConfigScreen extends AbstractConfigScreen {
         WButton resetButton = new WButton(ComponentProvider.translatable("controls.reset"));
         resetButton.setOnClick(() -> {
             reset();
-            root.layout();
+            // Rebuild the screen: TRender widgets cache their values at creation time.
+            //? if >= 26.2 {
+            /*
+            Minecraft.getInstance().gui.setScreen(new ExordiumConfigScreen(lastScreen).createScreen());
+            *///? } else {
+
+            Minecraft.getInstance().setScreen(new ExordiumConfigScreen(lastScreen).createScreen());
+            //? }
         });
         root.add(resetButton, 37, 27, 6, 2);
 
@@ -83,7 +94,11 @@ public class ExordiumConfigScreen extends AbstractConfigScreen {
 
     @Override
     public void reset() {
-        ExordiumModBase.instance.config = new Config();
+        // Mutate the live object: the option widgets hold suppliers bound to it.
+        Config defaults = new Config();
+        Config current = ExordiumModBase.instance.config;
+        current.globalSettings.setEnabled(defaults.globalSettings.isEnabled());
+        current.globalSettings.setMaxFps(defaults.globalSettings.getMaxFps());
         ExordiumModBase.instance.writeConfig();
     }
 
