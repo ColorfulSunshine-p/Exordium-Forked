@@ -63,15 +63,20 @@ Linux/macOS:
 `gradlecw` first applies the `ProcessedModTemplate` replacements from `gradle-compose.yml`
 and then runs Gradle for every version listed in `modern.json`.
 
-The finished jars are written to:
+The mod's display name and version string are both `Exordium Frorked+26.x-fabric`.
+
+Use `build-release.bat` (Windows) or `./build-release.sh` (Linux/macOS) to produce one jar per
+version folder, all with the same filename:
 
 ```text
-versions/26.1-fabric/build/libs/exordium_forked-fabric-2.1.2-mc26.1.jar
-versions/26.2-fabric/build/libs/exordium_forked-fabric-2.1.2-mc26.2.jar
-versions/26.3-fabric/build/libs/exordium_forked-fabric-2.1.2-mc26.3.jar
+versions/26.1-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
+versions/26.2-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
+versions/26.3-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
 ```
 
-(The exact file name may include a `+git.<hash>` suffix for dirty working trees.)
+These are three separate version-specific jars (their bytecode and Mixin targets differ); they
+share a name only so the output is uniform. A plain `gradlecw.bat build` still works and leaves
+Gradle's own longer filenames.
 
 To build a single version, append a Stonecutter task filter, for example:
 

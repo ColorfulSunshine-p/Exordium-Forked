@@ -223,7 +223,7 @@ class TemplateBuildLogic {
             publications {
                 mavenJava(MavenPublication) {
                     groupId = project.group
-                    artifactId = 'Exordium Forked'
+                    artifactId = 'Exordium Frorked+26.x-fabric'
                     version = "${project.rootProject.mod_version}-${project.minecraft_version.split('-')[0]}-${modBrand}-SNAPSHOT"
 
                     artifact(project.tasks.named(artifactTaskName).map { it.archiveFile.get().asFile }) {
