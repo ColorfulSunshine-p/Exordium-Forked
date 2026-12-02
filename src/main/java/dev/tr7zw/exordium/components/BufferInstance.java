@@ -1,7 +1,7 @@
 package dev.tr7zw.exordium.components;
 
-// Modified in 2026 for Exordium Forked (GPL-3.0-only): 26.2 moved the main render target and
-// changed blitAndBlendToTexture to take a depth view as well.
+// Modified in 2026 for Exordium Forked (GPL-3.0-only): 26.2 moved the main render target,
+// the screen field and changed blitAndBlendToTexture to take a depth view as well.
 
 import java.util.function.Supplier;
 
@@ -27,12 +27,12 @@ public final class BufferInstance {
 
     public boolean enabled() {
         //? if >= 26.2 {
-
-        boolean noScreen = Minecraft.getInstance().gui.getScreen() == null;
-        //? } else {
         /*
+        boolean noScreen = Minecraft.getInstance().gui.screen() == null;
+        *///? } else {
+
         boolean noScreen = Minecraft.getInstance().screen == null;
-        *///? }
+        //? }
         return noScreen && settings.get().isEnabled() && ExordiumModBase.instance.isInitialized();
     }
 
@@ -83,23 +83,23 @@ public final class BufferInstance {
 
     private RenderTarget getMainTarget() {
         //? if >= 26.2 {
-
-        return Minecraft.getInstance().gameRenderer.mainRenderTarget();
-        //? } else {
         /*
+        return Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        *///? } else {
+
         return Minecraft.getInstance().getMainRenderTarget();
-        *///? }
+        //? }
     }
 
     private void presentBufferedFrame(RenderTarget mainTarget) {
         //? if >= 26.2 {
-
+        /*
         buffer.getGuiTarget().blitAndBlendToTexture(mainTarget.getColorTextureView(),
                 mainTarget.getDepthTextureView());
-        //? } else {
-        /*
+        *///? } else {
+
         buffer.getGuiTarget().blitAndBlendToTexture(mainTarget.getColorTextureView());
-        *///? }
+        //? }
     }
 
 }

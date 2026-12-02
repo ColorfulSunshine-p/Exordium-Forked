@@ -47,12 +47,12 @@ public class ExordiumConfigScreen extends AbstractConfigScreen {
         doneButton.setOnClick(() -> {
             save();
             //? if >= 26.2 {
-
-            Minecraft.getInstance().gui.setScreen(lastScreen);
-            //? } else {
             /*
+            Minecraft.getInstance().gui.setScreen(lastScreen);
+            *///? } else {
+
             Minecraft.getInstance().setScreen(lastScreen);
-            *///? }
+            //? }
         });
         root.add(doneButton, 0, 27, 6, 2);
 

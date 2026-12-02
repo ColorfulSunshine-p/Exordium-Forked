@@ -15,21 +15,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 //? if >= 26.2 {
-
-import net.minecraft.client.gui.Hud;
-
-//? } else {
 /*
+import net.minecraft.client.gui.Hud;
+*///? } else {
+
 import net.minecraft.client.gui.Gui;
-*///? }
+//? }
 
 //? if >= 26.2 {
-
-@Mixin(value = Hud.class, priority = 1500)
-//? } else {
 /*
+@Mixin(value = Hud.class, priority = 1500)
+*///? } else {
+
 @Mixin(value = Gui.class, priority = 1500)
-*///? }
+//? }
 public class GuiMixin {
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)

@@ -24,8 +24,10 @@ import net.minecraft.client.Minecraft;
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
 
-    //? if < 26.2 {
+    //? if >= 26.2 {
     /*
+    *///? } else {
+
     @Inject(method = "getMainRenderTarget", at = @At("HEAD"), cancellable = true)
     public void getMainRenderTarget(CallbackInfoReturnable<RenderTarget> ci) {
         if (ExordiumModBase.instance == null) {
@@ -37,6 +39,6 @@ public class MinecraftMixin {
             ci.cancel();
         }
     }
-    *///? }
+    //? }
 
 }
