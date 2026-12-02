@@ -18,8 +18,6 @@ import net.minecraft.client.Minecraft;
  * targets. This Mixin ensures that they switch back to the buffer from this mod
  * instead of the vanilla screen.
  *
- * @author tr7zw
- *
  */
 @Mixin(Minecraft.class)
 public class MinecraftMixin {

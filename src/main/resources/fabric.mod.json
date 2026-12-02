@@ -5,8 +5,6 @@
     "name": "Exordium Forked",
     "description": "Forked version of the mod Exordium. Renders the HUD at a lower framerate.",
     "authors": [
-        "tr7zw",
-        "katietheqt",
         "ColorfulSunshine"
     ],
     "contact": {

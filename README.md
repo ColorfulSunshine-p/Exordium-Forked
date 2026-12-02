@@ -2,13 +2,17 @@
 
 **Render the HUD and screens at a lower framerate so the world gets the CPU/GPU headroom.**
 
-`Exordium Forked` is a community fork of [Exordium](https://github.com/tr7zw/Exordium) by
-[tr7zw](https://github.com/tr7zw) (also on [Modrinth](https://modrinth.com/mod/exordium)).
-It keeps the original idea — buffer the GUI and re-present it at a configurable, lower FPS —
-while targeting **Fabric only** and **Minecraft 26.x** (`26.1`, `26.2`, `26.3`).
+`Exordium Forked` is a community fork of [Exordium](https://github.com/tr7zw/Exordium)
+(also on [Modrinth](https://modrinth.com/mod/exordium)). It keeps the original idea —
+buffer the GUI and re-present it at a configurable, lower FPS — while targeting **Fabric only**
+and **Minecraft 26.x** (`26.1`, `26.2`, `26.3`).
 
 This fork is a continuation, not an official upstream release. It is not affiliated with or
-endorsed by tr7zw.
+endorsed by the original author.
+
+## Credit to
+
+- tr7zw — original author of Exordium ([GitHub](https://github.com/tr7zw/Exordium), [Modrinth](https://modrinth.com/mod/exordium)).
 
 ## Supported versions
 
@@ -40,7 +44,7 @@ Known incompatible: VulkanMod. Other GUI-replacing mods may need individual test
 Requirements:
 
 - **JDK 25** (Minecraft 26.x requires Java 25)
-- Internet access on the first build (Gradle, Fabric API, Minecraft and tr7zw libraries are downloaded)
+- Internet access on the first build (Gradle, Fabric API, Minecraft and the bundled helper libraries are downloaded)
 - A Git work tree: `gradle-compose` runs `git add --chmod=+x ./gradlecw`. If you downloaded this
   as a plain folder without `.git`, run `git init && git add -A` once before building.
 
@@ -100,7 +104,7 @@ component translation; their own opt-in stacktrace setting is not enabled or con
 
 **Exordium Forked is licensed under `GPL-3.0-only`.**
 
-The original Exordium source is by tr7zw and is used under the same GPL-3.0 terms. The upstream
-`LICENSE` file is kept verbatim in this repository as requested; note that its text is the
+The original Exordium source is credited in the "Credit to" section and is used under the same
+GPL-3.0 terms. The upstream `LICENSE` file is kept verbatim in this repository as requested; note that its text is the
 GNU LGPL v3 document (which incorporates the GNU GPL v3 by reference). Project metadata and
 this README declare the fork as `GPL-3.0-only`. Modified files carry a 2026 modification notice.
