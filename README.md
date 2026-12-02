@@ -63,20 +63,26 @@ Linux/macOS:
 `gradlecw` first applies the `ProcessedModTemplate` replacements from `gradle-compose.yml`
 and then runs Gradle for every version listed in `modern.json`.
 
-The mod's display name and version string are both `Exordium Frorked+26.x-fabric`.
+The mod's display name is `Exordium Frorked+26.x-fabric`. Its version string is
+`2.1.2+26.x-fabric` — Modrinth rejects spaces in `version_number`, so the display name keeps
+your wording while the version number stays upload-safe.
 
-Use `build-release.bat` (Windows) or `./build-release.sh` (Linux/macOS) to produce one jar per
-version folder, all with the same filename:
+Use `build-release.bat` (Windows) or `./build-release.sh` (Linux/macOS) to build all three targets
+and collect the jars together in `build/libs`:
 
 ```text
-versions/26.1-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
-versions/26.2-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
-versions/26.3-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
+build/libs/Exordium.Frorked+26.x-fabric-26.1-fabric.jar
+build/libs/Exordium.Frorked+26.x-fabric-26.2-fabric.jar
+build/libs/Exordium.Frorked+26.x-fabric-26.3-fabric.jar
 ```
 
-These are three separate version-specific jars (their bytecode and Mixin targets differ); they
-share a name only so the output is uniform. A plain `gradlecw.bat build` still works and leaves
-Gradle's own longer filenames.
+They are separate jars because the bytecode and Mixin targets differ between 26.1 and 26.2/26.3;
+each must be uploaded as its own Modrinth version with the matching 26.x game version selected.
+Suggested `version_number` values for the three uploads are `2.1.2+26.1-fabric`,
+`2.1.2+26.2-fabric` and `2.1.2+26.3-fabric`.
+
+A plain `gradlecw.bat build` still works and leaves Gradle's own longer filenames under each
+`versions/<version>/build/libs` folder.
 
 To build a single version, append a Stonecutter task filter, for example:
 

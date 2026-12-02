@@ -1,25 +1,25 @@
 #!/usr/bin/env sh
-# Builds the three Fabric 26.x jars with the exact mod version string, then
-# leaves exactly one jar per version folder, all with the same shared filename.
+# Builds Fabric 26.1/26.2/26.3 jars and collects them all in build/libs
+# with URL-safe Modrinth-friendly filenames.
 set -e
 cd "$(dirname "$0")"
 ./gradlecw build -Pbuild.release=true --console=plain
 
-name='Exordium Frorked+26.x-fabric.jar'
+out='build/libs'
+mkdir -p "$out"
+rm -f "$out"/*.jar
+
 for v in 26.1-fabric 26.2-fabric 26.3-fabric; do
-    dir="versions/$v/build/libs"
-    rm -f "$dir/$name"
-    for jar in "$dir"/*.jar; do
+    src="versions/$v/build/libs"
+    for jar in "$src"/*.jar; do
         [ -e "$jar" ] || continue
-        cp -f "$jar" "$dir/$name"
-    done
-    for jar in "$dir"/*.jar; do
-        [ "$(basename "$jar")" = "$name" ] || rm -f "$jar"
+        cp -f "$jar" "$out/Exordium.Frorked+26.x-fabric-$v.jar"
+        rm -f "$jar"
     done
 done
 
 echo
-echo Done. Jars:
-echo   versions/26.1-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
-echo   versions/26.2-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
-echo   versions/26.3-fabric/build/libs/Exordium Frorked+26.x-fabric.jar
+echo Jars collected in build/libs:
+echo   Exordium.Frorked+26.x-fabric-26.1-fabric.jar
+echo   Exordium.Frorked+26.x-fabric-26.2-fabric.jar
+echo   Exordium.Frorked+26.x-fabric-26.3-fabric.jar

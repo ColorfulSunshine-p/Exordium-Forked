@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "exordium_forked",
-    "version": "Exordium Frorked+26.x-fabric",
+    "version": "2.1.2+26.x-fabric",
     "name": "Exordium Frorked+26.x-fabric",
     "description": "Forked version of the mod Exordium. Renders the HUD at a lower framerate.",
     "authors": [

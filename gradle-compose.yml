@@ -5,7 +5,7 @@ source: "https://github.com/tr7zw/ProcessedModTemplate/tree/master"
 replacements:
   name: "Exordium Frorked+26.x-fabric"
   id: "exordium_forked"
-  version: "Exordium Frorked+26.x-fabric"
+  version: "2.1.2+26.x-fabric"
   description: "Forked version of the mod Exordium."
   homepageUrl: "https://modrinth.com/project/exordium-forked"
   sourcesUrl: "https://github.com/ColorfulSunshine-p/Exordium-Forked"
